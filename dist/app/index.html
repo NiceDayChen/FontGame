@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>偏旁碰碰乐</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero-card">
+        <div class="writer-badge">writer:1058883189@qq.com</div>
+        <header class="game-header">
+          <div class="title-track">
+            <p class="eyebrow">RADICAL BLOCK</p>
+            <h1>偏旁碰碰乐</h1>
+            <button id="aboutBtn" class="header-note about-trigger" type="button">快乐识字闯关</button>
+          </div>
+          <div class="player-corner">
+            <span>当前玩家</span>
+            <strong id="playerBadge">小书童</strong>
+          </div>
+        </header>
+
+        <section class="play-layout">
+          <section class="board-zone">
+            <div class="score-strip">
+              <div class="score-pill">
+                <span>状态</span>
+                <strong id="statusText">启蒙 0/30</strong>
+              </div>
+              <div class="score-pill score-pill-main">
+                <span>总得分</span>
+                <strong id="scoreValue">0</strong>
+              </div>
+              <div class="score-pill rank-pill">
+                <span>榜首玩家</span>
+                <strong id="bestPlayerValue">暂无</strong>
+                <small>最高 <b id="bestScoreValue">0</b> 分</small>
+              </div>
+              <button id="leaderboardBtn" class="score-pill leaderboard-button" type="button">
+                <span>查看</span>
+                <strong>排行榜</strong>
+              </button>
+            </div>
+
+            <div id="floatingTip" class="floating-tip">相邻成字就会消除加分！</div>
+
+            <div class="board-row">
+              <aside class="board-side">
+                <button id="prevLevelBtn" class="side-level-button" type="button">上一关</button>
+                <div class="preview-card compact">
+                  <span class="preview-label">LAST</span>
+                  <div id="holdBox" class="preview-box empty">?</div>
+                </div>
+              </aside>
+
+              <section class="board-wrap">
+                <div class="board-frame">
+                  <div id="gameBoard" class="game-board" role="grid" aria-label="文字方块游戏棋盘"></div>
+                  <div id="resultBadge" class="result-badge hidden" aria-live="polite">
+                    <div id="resultGlyph" class="result-glyph">字</div>
+                    <div id="resultText" class="result-text">成功组成汉字</div>
+                  </div>
+                </div>
+              </section>
+
+              <aside class="board-side">
+                <button id="nextLevelBtn" class="side-level-button" type="button">下一关</button>
+                <div class="preview-card compact">
+                  <span class="preview-label">NEXT</span>
+                  <div id="nextBox" class="preview-box empty">?</div>
+                </div>
+              </aside>
+            </div>
+
+            <section class="lesson-card">
+              <strong>玩法：</strong> 左右移动积木，相邻后点“快落”，能组成汉字就会消除并加 1 分。
+            </section>
+          </section>
+
+          <aside class="control-rail">
+            <section class="rail-panel session-panel">
+              <div class="panel-title">开始设置</div>
+              <div class="session-box">
+                <button id="startBtn" class="start-button rail-start" type="button">开始游戏</button>
+                <button id="pauseBtn" class="mini-action session-mini pause-mini" type="button">暂停</button>
+              </div>
+            </section>
+
+            <section class="rail-panel action-panel">
+              <div class="panel-title">操作</div>
+              <section class="controls">
+                <div class="d-pad">
+                  <button id="leftBtn" class="control-button" type="button" aria-label="向左移动">←</button>
+                  <button id="rightBtn" class="control-button" type="button" aria-label="向右移动">→</button>
+                </div>
+                <div class="action-row vertical">
+                  <button id="swapBtn" class="wide-button drop-button" type="button">换一个</button>
+                  <button id="acceptBtn" class="wide-button accept-button" type="button">快落</button>
+                </div>
+              </section>
+            </section>
+
+            <section class="rail-panel sound-panel">
+              <div class="panel-title">声音控制</div>
+              <div class="sound-box">
+                <button id="musicBtn" class="round-button music-button rail-button" type="button" aria-pressed="true">
+                  <span class="button-icon">♪</span>
+                  <span>关闭音效</span>
+                </button>
+              </div>
+            </section>
+          </aside>
+        </section>
+      </section>
+    </main>
+
+    <div id="nameDialog" class="modal" role="dialog" aria-modal="true" aria-labelledby="nameTitle">
+      <div class="modal-card name-card">
+        <h2 id="nameTitle">小玩家登场</h2>
+        <p>输入昵称后开始挑战排行榜吧！</p>
+        <label class="name-field">
+          <span>昵称</span>
+          <input id="playerName" type="text" maxlength="10" value="小书童" autocomplete="nickname" />
+        </label>
+        <button id="confirmNameBtn" class="wide-button accept-button" type="button">开始</button>
+      </div>
+    </div>
+
+    <div id="leaderboardModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="rankTitle">
+      <div class="modal-card leaderboard-card">
+        <div class="leaderboard-head">
+          <h2 id="rankTitle">星星排行榜</h2>
+          <button id="closeLeaderboardBtn" class="close-button" type="button" aria-label="关闭排行榜">×</button>
+        </div>
+        <ol id="rankList" class="rank-list"></ol>
+        <button id="clearRankBtn" class="plain-button" type="button">清空排行</button>
+      </div>
+    </div>
+
+    <div id="aboutModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+      <div class="modal-card about-card">
+        <div class="leaderboard-head">
+          <h2 id="aboutTitle">软件信息</h2>
+          <button id="closeAboutBtn" class="close-button" type="button" aria-label="关闭说明">×</button>
+        </div>
+        <div class="about-lines">
+          <p><strong>标题：</strong>偏旁碰碰乐</p>
+          <p><strong>版本：</strong>v1.0</p>
+          <p><strong>作者：</strong>chenlong</p>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
